@@ -1,35 +1,25 @@
 ----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
--- 
+-- Company:
+-- Engineer:
+--
 -- Create Date: 11/15/2026 11:33:58 PM
--- Design Name: 
+-- Design Name:
 -- Module Name: top_aau - structural
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
+-- Project Name:
+-- Target Devices:
+-- Tool Versions:
+-- Description:
+--
+-- Dependencies:
+--
 -- Revision:
 -- Revision 0.01 - File Created
 -- Additional Comments:
--- 
+--
 ----------------------------------------------------------------------------------
-
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
 
 entity top_aau is
     Port (
@@ -43,6 +33,9 @@ entity top_aau is
 end top_aau;
 
 architecture structural of top_aau is
+
+    signal rst_meta : std_logic := '1';
+    signal rst_sync : std_logic := '1';
 
     signal spi_data_out : std_logic_vector(15 downto 0);
     signal spi_data_in  : std_logic_vector(15 downto 0);
@@ -60,12 +53,24 @@ architecture structural of top_aau is
     signal add_res : std_logic_vector(15 downto 0);
     signal mul_res : std_logic_vector(15 downto 0);
 
+    attribute ASYNC_REG : string;
+    attribute ASYNC_REG of rst_meta : signal is "TRUE";
+    attribute ASYNC_REG of rst_sync : signal is "TRUE";
+
 begin
+
+    p_rst_sync : process(clk)
+    begin
+        if rising_edge(clk) then
+            rst_meta <= rst_in;
+            rst_sync <= rst_meta;
+        end if;
+    end process;
 
     i_spi_if : entity work.spi_if(Behavioral)
         port map (
             clk       => clk,
-            rst_in    => rst_in,
+            rst_in    => rst_sync,
             SCLK      => SCLK,
             CS_b      => CS_b,
             MOSI      => MOSI,
@@ -78,11 +83,10 @@ begin
             fr_err    => fr_err
         );
 
-
     i_pkt_ctrl : entity work.pkt_ctrl(Behavioral)
         port map (
             clk         => clk,
-            rst_in      => rst_in,
+            rst_in      => rst_sync,
             fr_start    => fr_start,
             fr_end      => fr_end,
             fr_err      => fr_err,
@@ -97,11 +101,10 @@ begin
             mul_res     => mul_res
         );
 
-
     i_arith_unit : entity work.arith_unit(Behavioral)
         port map (
             clk         => clk,
-            rst_in      => rst_in,
+            rst_in      => rst_sync,
             data_fr1    => data_fr1,
             data_fr2    => data_fr2,
             we_data_fr1 => we_data_fr1,

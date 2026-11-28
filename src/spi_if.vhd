@@ -71,6 +71,17 @@ architecture Behavioral of spi_if is
     signal tx_count : integer range 0 to 15 := 0;
     signal miso_reg : std_logic := '0';
 
+    attribute ASYNC_REG : string;
+
+    attribute ASYNC_REG of sclk_meta : signal is "TRUE";
+    attribute ASYNC_REG of sclk_sync : signal is "TRUE";
+
+    attribute ASYNC_REG of cs_meta : signal is "TRUE";
+    attribute ASYNC_REG of cs_sync : signal is "TRUE";
+
+    attribute ASYNC_REG of mosi_meta : signal is "TRUE";
+    attribute ASYNC_REG of mosi_sync : signal is "TRUE";
+
 begin
     
     p_sync : process(clk)

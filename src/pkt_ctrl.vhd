@@ -1,21 +1,21 @@
 ----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
--- 
+-- Company:
+-- Engineer:
+--
 -- Create Date: 11/17/2026 09:26:05 PM
--- Design Name: 
+-- Design Name:
 -- Module Name: pkt_ctrl - Behavioral
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
+-- Project Name:
+-- Target Devices:
+-- Tool Versions:
+-- Description:
+--
+-- Dependencies:
+--
 -- Revision:
 -- Revision 0.01 - File Created
 -- Additional Comments:
--- 
+--
 ----------------------------------------------------------------------------------
 
 
@@ -65,9 +65,16 @@ architecture Behavioral of pkt_ctrl is
     signal next_state    : t_state := WAIT_FR1;
 
     signal timeout_count : natural range 0 to c_TIMEOUT_CYCLES := 0;
-    signal timeout       : std_logic := '0';
+    signal timeout       : std_logic;
+
+    attribute FSM_SAFE_STATE : string;
+    attribute FSM_SAFE_STATE of current_state : signal is "reset_state";
 
 begin
+
+    timeout <= '1' when timeout_count = c_TIMEOUT_CYCLES - 1
+                   else '0';
+
 
     p_state_reg : process(clk)
     begin
@@ -124,8 +131,6 @@ begin
     begin
         if rising_edge(clk) then
 
-            timeout <= '0';
-
             if rst_in = '1' then
                 timeout_count <= 0;
 
@@ -135,9 +140,8 @@ begin
             elsif fr_start = '1' then
                 timeout_count <= 0;
 
-            elsif timeout_count = c_TIMEOUT_CYCLES - 1 then
+            elsif timeout = '1' then
                 timeout_count <= 0;
-                timeout <= '1';
 
             else
                 timeout_count <= timeout_count + 1;
