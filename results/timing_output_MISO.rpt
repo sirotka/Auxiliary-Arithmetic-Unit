@@ -1,0 +1,50 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Mon Nov 30 01:35:28 2026
+| Host         : skidaddle running 64-bit major release  (build 9200)
+| Command      : report_timing -to [get_ports MISO] -delay_type max -max_paths 1 -file timing_output_MISO.rpt
+| Design       : top_aau
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack:                    inf
+  Source:                 i_spi_if/miso_reg_reg/C
+                            (rising edge-triggered cell FDRE clocked by clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            MISO
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        5.189ns  (logic 3.125ns (60.228%)  route 2.064ns (39.772%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.025ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+    M18                                               0.000     0.000 r  clk
+                         net (fo=0)                   0.000     0.000    clk
+    M18                  IBUF (Prop_ibuf_I_O)         0.938     0.938 r  clk_IBUF_inst/O
+                         net (fo=1, routed)           1.972     2.910    clk_IBUF
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096     3.006 r  clk_IBUF_BUFG_inst/O
+                         net (fo=191, routed)         1.631     4.637    i_spi_if/clk_IBUF_BUFG
+    SLICE_X6Y12          FDRE                                         r  i_spi_if/miso_reg_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y12          FDRE (Prop_fdre_C_Q)         0.518     5.155 r  i_spi_if/miso_reg_reg/Q
+                         net (fo=1, routed)           2.064     7.219    MISO_OBUF
+    U15                  OBUF (Prop_obuf_I_O)         2.607     9.826 r  MISO_OBUF_inst/O
+                         net (fo=0)                   0.000     9.826    MISO
+    U15                                                               r  MISO
+  -------------------------------------------------------------------    -------------------
+
+
+
+
